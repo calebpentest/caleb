@@ -1,0 +1,2803 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plateforme de Signalement de Menaces</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      .section {
+        display: none;
+      }
+      .section.active {
+        display: block;
+      }
+      .fade-in {
+        animation: fadeIn 0.5s ease-in;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .gradient-bg {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      .card-hover {
+        transition: transform 0.3s ease, shadow 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      }
+      .chart-container {
+        height: 400px;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center py-4">
+        <div class="flex items-center space-x-2">
+        <i class="fas fa-microscope text-blue-600 text-2xl"></i>
+        <h1 class="text-xl font-bold text-gray-800">Forensics</h1>
+        </div>
+
+        <div class="flex items-center space-x-6">
+        <button
+          onclick="showSection('home')"
+          class="nav-btn text-gray-600 hover:text-blue-600 transition-colors"
+          data-translate-key="nav_home"
+        >
+          Accueil
+        </button>
+        <button
+          onclick="showSection('report')"
+          class="nav-btn text-gray-600 hover:text-blue-600 transition-colors"
+          data-translate-key="nav_report"
+        >
+          Signaler
+        </button>
+        <button
+          onclick="showSection('blog')"
+          class="nav-btn text-gray-600 hover:text-blue-600 transition-colors"
+          data-translate-key="nav_blog"
+        >
+          Blog
+        </button>
+        <button
+          onclick="showSection('archive')"
+          class="nav-btn text-gray-600 hover:text-blue-600 transition-colors"
+          data-translate-key="nav_archive"
+        >
+          Archive
+        </button>
+        <button
+          onclick="showSection('projects')"
+          class="nav-btn text-gray-600 hover:text-blue-600 transition-colors"
+          data-translate-key="nav_projects"
+        >
+          Projets
+        </button>
+        <button
+          onclick="showSection('resources')"
+          class="nav-btn text-gray-600 hover:text-blue-600 transition-colors"
+          data-translate-key="nav_resources"
+        >
+          Ressources
+        </button>
+
+
+        <div class="language-selector">
+          <select
+            id="languageSelect"
+            onchange="changeLanguage(this.value)"
+            class="bg-gray-100 border border-gray-300 rounded px-2 py-1"
+          >
+            <option value="fr">🇫🇷 FR</option>
+            <option value="en">🇺🇸 EN</option>
+            <option value="es">🇪🇸 ES</option>
+            <option value="pt">🇵🇹 PT</option>
+          </select>
+        </div>
+        </div>
+      </div>
+    </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+      <!-- Hero Section -->
+      <div class="gradient-bg text-white py-20">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+          <h1 class="text-5xl font-bold mb-6" data-translate-key="hero_title">
+            Protégez-vous contre les menaces cybernétiques
+          </h1>
+          <p class="text-xl mb-8 opacity-90" data-translate-key="hero_subtitle">
+            Signalez les arnaques, partagez vos connaissances, et aidez la
+            communauté à rester en sécurité
+          </p>
+          <div class="flex justify-center space-x-4">
+            <button
+              onclick="showSection('report')"
+              class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+              data-translate-key="hero_report_btn"
+            >
+              Signaler une menace
+            </button>
+            <button
+              onclick="showSection('blog')"
+              class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors"
+              data-translate-key="hero_blog_btn"
+            >
+              Lire le blog
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics Section -->
+      <div class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+            <div class="p-6">
+              <div
+                class="text-4xl font-bold text-blue-600 mb-2"
+                id="totalReports"
+              >
+                1,247
+              </div>
+              <div class="text-gray-600" data-translate-key="stat_reports">
+                Signalements
+              </div>
+            </div>
+            <div class="p-6">
+              <div
+                class="text-4xl font-bold text-green-600 mb-2"
+                id="resolvedThreats"
+              >
+                892
+              </div>
+              <div class="text-gray-600" data-translate-key="stat_resolved">
+                Menaces résolues
+              </div>
+            </div>
+            <div class="p-6">
+              <div
+                class="text-4xl font-bold text-purple-600 mb-2"
+                id="activeUsers"
+              >
+                15,630
+              </div>
+              <div class="text-gray-600" data-translate-key="stat_users">
+                Utilisateurs actifs
+              </div>
+            </div>
+            <div class="p-6">
+              <div
+                class="text-4xl font-bold text-red-600 mb-2"
+                id="preventedLosses"
+              >
+                &euro;2.1M
+              </div>
+              <div class="text-gray-600" data-translate-key="stat_prevented">
+                Pertes évitées
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Reports -->
+      <div class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+          <h2
+            class="text-3xl font-bold text-center mb-12"
+            data-translate-key="recent_reports_title"
+          >
+            Signalements récents
+          </h2>
+          <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-8"
+            id="recentReportsContainer"
+          >
+            <!-- Reports will be populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Trending Articles -->
+      <div class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+          <h2
+            class="text-3xl font-bold text-center mb-12"
+            data-translate-key="trending_articles_title"
+          >
+            Articles tendance
+          </h2>
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            id="trendingArticlesContainer"
+          >
+            <!-- Articles will be populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Report Section -->
+    <section id="report" class="section py-16">
+      <div class="max-w-4xl mx-auto px-4">
+        <h2
+          class="text-4xl font-bold text-center mb-8"
+          data-translate-key="report_title"
+        >
+          Signaler une arnaque ou une menace
+        </h2>
+        <p
+          class="text-center text-gray-600 mb-12"
+          data-translate-key="report_subtitle"
+        >
+          Aidez la communauté en signalant les menaces cybernétiques que vous
+          avez rencontrées
+        </p>
+
+        <div class="bg-white rounded-lg shadow-lg p-8">
+          <form id="reportForm" onsubmit="submitReport(event)">
+            <div class="mb-6">
+              <label
+                class="block text-gray-700 text-sm font-bold mb-2"
+                data-translate-key="report_title_label"
+                >Titre du signalement</label
+              >
+              <input
+                type="text"
+                id="reportTitle"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                required
+              />
+            </div>
+
+            <div class="mb-6">
+              <label
+                class="block text-gray-700 text-sm font-bold mb-2"
+                data-translate-key="report_category_label"
+                >Catégorie</label
+              >
+              <select
+                id="reportCategory"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                required
+              >
+                <option value="" data-translate-key="report_category_select">
+                  Sélectionnez une catégorie
+                </option>
+                <option value="phishing" data-translate-key="category_phishing">
+                  Hameçonnage (Phishing)
+                </option>
+                <option value="malware" data-translate-key="category_malware">
+                  Logiciel malveillant
+                </option>
+                <option
+                  value="impersonation"
+                  data-translate-key="category_impersonation"
+                >
+                  Usurpation d'identité
+                </option>
+                <option value="fraud" data-translate-key="category_fraud">
+                  Fraude financière
+                </option>
+                <option
+                  value="social_engineering"
+                  data-translate-key="category_social"
+                >
+                  Ingénierie sociale
+                </option>
+                <option value="other" data-translate-key="category_other">
+                  Autre
+                </option>
+              </select>
+            </div>
+
+            <div class="mb-6">
+              <label
+                class="block text-gray-700 text-sm font-bold mb-2"
+                data-translate-key="report_description_label"
+                >Description détaillée</label
+              >
+              <textarea
+                id="reportDescription"
+                rows="6"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                required
+              ></textarea>
+            </div>
+
+            <div class="mb-6">
+              <label
+                class="block text-gray-700 text-sm font-bold mb-2"
+                data-translate-key="report_evidence_label"
+                >Preuves (captures d'ecran, liens, etc.)</label
+              >
+              <input
+                type="file"
+                id="reportEvidence"
+                multiple
+                accept="image/*,video/*,.pdf"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div class="mb-6">
+              <label
+                class="block text-gray-700 text-sm font-bold mb-2"
+                data-translate-key="report_location_label"
+                >Localisation (optionnel)</label
+              >
+              <input
+                type="text"
+                id="reportLocation"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div class="mb-6">
+              <label class="flex items-center">
+                <input type="checkbox" id="anonymousReport" class="mr-2" />
+                <span
+                  class="text-sm text-gray-700"
+                  data-translate-key="report_anonymous"
+                  >Signalement anonyme</span
+                >
+              </label>
+            </div>
+
+            <div class="text-center">
+              <button
+                type="submit"
+                class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+                data-translate-key="report_submit"
+              >
+                Soumettre le signalement
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="section py-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="flex justify-between items-center mb-12">
+          <h2 class="text-4xl font-bold" data-translate-key="blog_title">
+            Blog Cybersécurité
+          </h2>
+          <button
+            onclick="showBlogEditor()"
+            class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+            data-translate-key="blog_new_post"
+          >
+            Nouvel article
+          </button>
+        </div>
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          id="blogPostsContainer"
+        >
+          <!-- Blog posts will be populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Blog Editor Modal -->
+      <div
+        id="blogEditorModal"
+        class="fixed inset-0 bg-black bg-opacity-50 hidden z-50"
+      >
+        <div class="flex items-center justify-center min-h-screen p-4">
+          <div
+            class="bg-white rounded-lg w-full max-w-4xl max-h-screen overflow-y-auto"
+          >
+            <div class="p-6">
+              <div class="flex justify-between items-center mb-6">
+                <h3
+                  class="text-2xl font-bold"
+                  data-translate-key="blog_editor_title"
+                >
+                  Ãditeur d'article
+                </h3>
+                <button
+                  onclick="closeBlogEditor()"
+                  class="text-gray-500 hover:text-gray-700"
+                >
+                  <i class="fas fa-times text-xl"></i>
+                </button>
+              </div>
+
+              <form id="blogForm" onsubmit="submitBlogPost(event)">
+                <div class="mb-4">
+                  <label
+                    class="block text-gray-700 text-sm font-bold mb-2"
+                    data-translate-key="blog_post_title"
+                    >Titre de l'article</label
+                  >
+                  <input
+                    type="text"
+                    id="blogTitle"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                    required
+                  />
+                </div>
+
+                <div class="mb-4">
+                  <label
+                    class="block text-gray-700 text-sm font-bold mb-2"
+                    data-translate-key="blog_post_category"
+                    >CatÃ©gorie</label
+                  >
+                  <select
+                    id="blogCategory"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                    required
+                  >
+                    <option
+                      value="investigation"
+                      data-translate-key="blog_cat_investigation"
+                    >
+                      Investigation
+                    </option>
+                    <option
+                      value="education"
+                      data-translate-key="blog_cat_education"
+                    >
+                      Ãducation
+                    </option>
+                    <option
+                      value="analysis"
+                      data-translate-key="blog_cat_analysis"
+                    >
+                      Analyse
+                    </option>
+                    <option value="news" data-translate-key="blog_cat_news">
+                      ActualitÃ©s
+                    </option>
+                  </select>
+                </div>
+
+                <div class="mb-4">
+                  <label
+                    class="block text-gray-700 text-sm font-bold mb-2"
+                    data-translate-key="blog_post_content"
+                    >Contenu</label
+                  >
+                  <textarea
+                    id="blogContent"
+                    rows="12"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="mb-4">
+                  <label
+                    class="block text-gray-700 text-sm font-bold mb-2"
+                    data-translate-key="blog_post_tags"
+                    >Tags (sÃ©parÃ©s par des virgules)</label
+                  >
+                  <input
+                    type="text"
+                    id="blogTags"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+
+                <div class="flex justify-end space-x-4">
+                  <button
+                    type="button"
+                    onclick="closeBlogEditor()"
+                    class="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                    data-translate-key="cancel"
+                  >
+                    Annuler
+                  </button>
+                  <button
+                    type="submit"
+                    class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                    data-translate-key="publish"
+                  >
+                    Publier
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Archive Section -->
+    <section id="archive" class="section py-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2
+          class="text-4xl font-bold text-center mb-8"
+          data-translate-key="archive_title"
+        >
+          Archive des menaces
+        </h2>
+
+        <!-- Search and Filter -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+              <label
+                class="block text-gray-700 text-sm font-bold mb-2"
+                data-translate-key="search_keyword"
+                >Mot-clÃ©</label
+              >
+              <input
+                type="text"
+                id="searchKeyword"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                onkeyup="filterReports()"
+              />
+            </div>
+            <div>
+              <label
+                class="block text-gray-700 text-sm font-bold mb-2"
+                data-translate-key="filter_category"
+                >Categorie</label
+              >
+              <select
+                id="filterCategory"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                onchange="filterReports()"
+              >
+                <option value="" data-translate-key="all_categories">
+                  Toutes les categories
+                </option>
+                <option value="phishing" data-translate-key="category_phishing">
+                  Hameçonnage
+                </option>
+                <option value="malware" data-translate-key="category_malware">
+                  Logiciel malveillant
+                </option>
+                <option
+                  value="impersonation"
+                  data-translate-key="category_impersonation"
+                >
+                  Usurpation d'identité
+                </option>
+                <option value="fraud" data-translate-key="category_fraud">
+                  Fraude financière
+                </option>
+              </select>
+            </div>
+            <div>
+              <label
+                class="block text-gray-700 text-sm font-bold mb-2"
+                data-translate-key="filter_date_from"
+                >Date de dÃ©but</label
+              >
+              <input
+                type="date"
+                id="filterDateFrom"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                onchange="filterReports()"
+              />
+            </div>
+            <div>
+              <label
+                class="block text-gray-700 text-sm font-bold mb-2"
+                data-translate-key="filter_date_to"
+                >Date de fin</label
+              >
+              <input
+                type="date"
+                id="filterDateTo"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                onchange="filterReports()"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Reports List -->
+        <div id="archiveReportsContainer" class="space-y-6">
+          <!-- Reports will be populated by JavaScript -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="flex justify-center mt-8">
+          <div class="flex space-x-2" id="paginationContainer">
+            <!-- Pagination will be populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section py-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="flex justify-between items-center mb-12">
+          <div>
+            <h2
+              class="text-4xl font-bold mb-4"
+              data-translate-key="projects_title"
+            >
+              Projets de la communautÃ©
+            </h2>
+            <p class="text-gray-600" data-translate-key="projects_subtitle">
+              Découvrez et partagez des outils de cybersécurité, recherches
+              et projets
+            </p>
+          </div>
+          <button
+            onclick="showProjectEditor()"
+            class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors"
+            data-translate-key="projects_new"
+          >
+            Nouveau projet
+          </button>
+        </div>
+
+        <!-- Project Categories -->
+        <div class="flex flex-wrap gap-4 mb-8">
+          <button
+            onclick="filterProjects('all')"
+            class="project-filter active bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+            data-translate-key="all"
+          >
+            Tous
+          </button>
+          <button
+            onclick="filterProjects('tools')"
+            class="project-filter bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors"
+            data-translate-key="tools"
+          >
+            Outils
+          </button>
+          <button
+            onclick="filterProjects('research')"
+            class="project-filter bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors"
+            data-translate-key="research"
+          >
+            Recherche
+          </button>
+          <button
+            onclick="filterProjects('forensics')"
+            class="project-filter bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors"
+            data-translate-key="forensics"
+          >
+            Investigation numÃ©rique
+          </button>
+          <button
+            onclick="filterProjects('osint')"
+            class="project-filter bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors"
+            data-translate-key="osint"
+          >
+            OSINT
+          </button>
+        </div>
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          id="projectsContainer"
+        >
+          <!-- Projects will be populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Project Editor Modal -->
+      <div
+        id="projectEditorModal"
+        class="fixed inset-0 bg-black bg-opacity-50 hidden z-50"
+      >
+        <div class="flex items-center justify-center min-h-screen p-4">
+          <div
+            class="bg-white rounded-lg w-full max-w-4xl max-h-screen overflow-y-auto"
+          >
+            <div class="p-6">
+              <div class="flex justify-between items-center mb-6">
+                <h3
+                  class="text-2xl font-bold"
+                  data-translate-key="project_editor_title"
+                >
+                  Ãditeur de projet
+                </h3>
+                <button
+                  onclick="closeProjectEditor()"
+                  class="text-gray-500 hover:text-gray-700"
+                >
+                  <i class="fas fa-times text-xl"></i>
+                </button>
+              </div>
+
+              <form id="projectForm" onsubmit="submitProject(event)">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label
+                      class="block text-gray-700 text-sm font-bold mb-2"
+                      data-translate-key="project_title"
+                      >Titre du projet</label
+                    >
+                    <input
+                      type="text"
+                      id="projectTitle"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label
+                      class="block text-gray-700 text-sm font-bold mb-2"
+                      data-translate-key="project_category"
+                      >CatÃ©gorie</label
+                    >
+                    <select
+                      id="projectCategory"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                      required
+                    >
+                      <option value="tools" data-translate-key="tools">
+                        Outils
+                      </option>
+                      <option value="research" data-translate-key="research">
+                        Recherche
+                      </option>
+                      <option value="forensics" data-translate-key="forensics">
+                        Investigation numÃ©rique
+                      </option>
+                      <option value="osint" data-translate-key="osint">
+                        OSINT
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="mt-6">
+                  <label
+                    class="block text-gray-700 text-sm font-bold mb-2"
+                    data-translate-key="project_description"
+                    >Description</label
+                  >
+                  <textarea
+                    id="projectDescription"
+                    rows="6"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                  <div>
+                    <label
+                      class="block text-gray-700 text-sm font-bold mb-2"
+                      data-translate-key="project_github"
+                      >Lien GitHub/GitLab</label
+                    >
+                    <input
+                      type="url"
+                      id="projectGithub"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      class="block text-gray-700 text-sm font-bold mb-2"
+                      data-translate-key="project_demo"
+                      >Lien de dÃ©monstration</label
+                    >
+                    <input
+                      type="url"
+                      id="projectDemo"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+                </div>
+
+                <div class="mt-6">
+                  <label
+                    class="block text-gray-700 text-sm font-bold mb-2"
+                    data-translate-key="project_tags"
+                    >Tags (sÃ©parÃ©s par des virgules)</label
+                  >
+                  <input
+                    type="text"
+                    id="projectTags"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+
+                <div class="mt-6">
+                  <label class="flex items-center">
+                    <input type="checkbox" id="projectPrivate" class="mr-2" />
+                    <span
+                      class="text-sm text-gray-700"
+                      data-translate-key="project_private"
+                      >Projet privÃ©</span
+                    >
+                  </label>
+                </div>
+
+                <div class="flex justify-end space-x-4 mt-8">
+                  <button
+                    type="button"
+                    onclick="closeProjectEditor()"
+                    class="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                    data-translate-key="cancel"
+                  >
+                    Annuler
+                  </button>
+                  <button
+                    type="submit"
+                    class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors"
+                    data-translate-key="save_project"
+                  >
+                    Enregistrer le projet
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="section py-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2
+          class="text-4xl font-bold text-center mb-12"
+          data-translate-key="resources_title"
+        >
+          Ressources Ã©ducatives
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Prevention Guides -->
+          <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div class="bg-blue-600 text-white p-6">
+              <i class="fas fa-shield-alt text-3xl mb-4"></i>
+              <h3
+                class="text-xl font-bold"
+                data-translate-key="prevention_title"
+              >
+                Guides de prÃ©vention
+              </h3>
+            </div>
+            <div class="p-6">
+              <ul class="space-y-3">
+                <li>
+                  <a
+                    href="#"
+                    class="text-blue-600 hover:underline"
+                    data-translate-key="guide_phishing"
+                    >Comment reconnaÃ®tre le phishing</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-blue-600 hover:underline"
+                    data-translate-key="guide_passwords"
+                    >CrÃ©er des mots de passe sÃ©curisÃ©s</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-blue-600 hover:underline"
+                    data-translate-key="guide_2fa"
+                    >Configurer l'authentification a deux facteurs</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-blue-600 hover:underline"
+                    data-translate-key="guide_social"
+                    >Se protÃ©ger de l'ingÃ©nierie sociale</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-blue-600 hover:underline"
+                    data-translate-key="guide_wifi"
+                    >SÃ©curiser sa connexion Wi-Fi</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Recovery Guides -->
+          <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div class="bg-green-600 text-white p-6">
+              <i class="fas fa-medkit text-3xl mb-4"></i>
+              <h3 class="text-xl font-bold" data-translate-key="recovery_title">
+                Guides de récupération
+              </h3>
+            </div>
+            <div class="p-6">
+              <ul class="space-y-3">
+                <li>
+                  <a
+                    href="#"
+                    class="text-blue-600 hover:underline"
+                    data-translate-key="recovery_account"
+                    >Récupérer un compte compromis</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-blue-600 hover:underline"
+                    data-translate-key="recovery_identity"
+                    >Signaler une usurpation d'identitÃ©</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-blue-600 hover:underline"
+                    data-translate-key="recovery_malware"
+                    >Nettoyer un système infecté</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-blue-600 hover:underline"
+                    data-translate-key="recovery_fraud"
+                    >Contacter les autoritÃ©s pour fraude</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-blue-600 hover:underline"
+                    data-translate-key="recovery_data"
+                    >Récupérer des données perdues</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Security Tools -->
+          <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div class="bg-purple-600 text-white p-6">
+              <i class="fas fa-tools text-3xl mb-4"></i>
+              <h3 class="text-xl font-bold" data-translate-key="tools_title">
+                Outils de sécurité
+              </h3>
+            </div>
+            <div class="p-6">
+              <ul class="space-y-3">
+                <li>
+                  <a
+                    href="#"
+                    class="text-blue-600 hover:underline"
+                    data-translate-key="tool_antivirus"
+                    >Antivirus recommandÃ©s</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-blue-600 hover:underline"
+                    data-translate-key="tool_password"
+                    >Gestionnaires de mots de passe</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-blue-600 hover:underline"
+                    data-translate-key="tool_vpn"
+                    >Services VPN fiables</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-blue-600 hover:underline"
+                    data-translate-key="tool_email"
+                    >Clients email sÃ©curisÃ©s</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-blue-600 hover:underline"
+                    data-translate-key="tool_browser"
+                    >Extensions de sÃ©curitÃ© navigateur</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Educational Videos -->
+        <div class="mt-16">
+          <h3
+            class="text-2xl font-bold text-center mb-8"
+            data-translate-key="videos_title"
+          >
+            VidÃ©os Ã©ducatives
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+              <div class="bg-gray-200 h-48 flex items-center justify-center">
+                <i class="fas fa-play-circle text-6xl text-gray-400"></i>
+              </div>
+              <div class="p-6">
+                <h4 class="font-bold mb-2" data-translate-key="video1_title">
+                  Les bases de la cybersÃ©curitÃ©
+                </h4>
+                <p
+                  class="text-gray-600 text-sm"
+                  data-translate-key="video1_desc"
+                >
+                  Introduction aux concepts fondamentaux de la sÃ©curitÃ©
+                  informatique
+                </p>
+              </div>
+            </div>
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+              <div class="bg-gray-200 h-48 flex items-center justify-center">
+                <i class="fas fa-play-circle text-6xl text-gray-400"></i>
+              </div>
+              <div class="p-6">
+                <h4 class="font-bold mb-2" data-translate-key="video2_title">
+                  ReconnaÃ®tre les tentatives de phishing
+                </h4>
+                <p
+                  class="text-gray-600 text-sm"
+                  data-translate-key="video2_desc"
+                >
+                  Comment identifier et Ã©viter les emails et sites frauduleux
+                </p>
+              </div>
+            </div>
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+              <div class="bg-gray-200 h-48 flex items-center justify-center">
+                <i class="fas fa-play-circle text-6xl text-gray-400"></i>
+              </div>
+              <div class="p-6">
+                <h4 class="font-bold mb-2" data-translate-key="video3_title">
+                  SÃ©curitÃ© des appareils mobiles
+                </h4>
+                <p
+                  class="text-gray-600 text-sm"
+                  data-translate-key="video3_desc"
+                >
+                  ProtÃ©ger ses smartphones et tablettes contre les menaces
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Section -->
+    <!-- <section id="admin" class="section py-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2
+          class="text-4xl font-bold text-center mb-12"
+          data-translate-key="admin_title"
+        >
+          Tableau de bord administrateur
+        </h2>
+
+        <!-- Admin Stats -->
+        <!-- <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+          <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+            <i
+              class="fas fa-exclamation-triangle text-3xl text-red-600 mb-4"
+            ></i>
+            <div class="text-2xl font-bold text-red-600" id="pendingReports">
+              23
+            </div>
+            <div class="text-gray-600" data-translate-key="pending_reports">
+              Signalements en attente
+            </div>
+          </div>
+          <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+            <i class="fas fa-edit text-3xl text-blue-600 mb-4"></i>
+            <div class="text-2xl font-bold text-blue-600" id="draftPosts">
+              7
+            </div>
+            <div class="text-gray-600" data-translate-key="draft_posts">
+              Articles en brouillon
+            </div>
+          </div>
+          <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+            <i class="fas fa-users text-3xl text-green-600 mb-4"></i>
+            <div class="text-2xl font-bold text-green-600" id="activeUsers">
+              1,247
+            </div>
+            <div class="text-gray-600" data-translate-key="active_users_today">
+              Utilisateurs actifs aujourd'hui
+            </div>
+          </div>
+          <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+            <i class="fas fa-flag text-3xl text-orange-600 mb-4"></i>
+            <div class="text-2xl font-bold text-orange-600" id="flaggedContent">
+              12
+            </div>
+            <div class="text-gray-600" data-translate-key="flagged_content">
+              Contenus signalÃ©s
+            </div>
+          </div>
+        </div> -->
+
+        <!-- Admin Tabs -->
+        <!-- <div class="bg-white rounded-lg shadow-lg">
+          <div class="border-b border-gray-200">
+            <nav class="flex space-x-8 px-6">
+              <button
+                onclick="showAdminTab('reports')"
+                class="admin-tab active py-4 px-2 border-b-2 border-blue-600 text-blue-600 font-medium"
+                data-translate-key="admin_tab_reports"
+              >
+                Signalements
+              </button>
+              <button
+                onclick="showAdminTab('content')"
+                class="admin-tab py-4 px-2 text-gray-500 hover:text-gray-700 font-medium"
+                data-translate-key="admin_tab_content"
+              >
+                Contenu
+              </button>
+              <button
+                onclick="showAdminTab('users')"
+                class="admin-tab py-4 px-2 text-gray-500 hover:text-gray-700 font-medium"
+                data-translate-key="admin_tab_users"
+              >
+                Utilisateurs
+              </button>
+              <button
+                onclick="showAdminTab('analytics')"
+                class="admin-tab py-4 px-2 text-gray-500 hover:text-gray-700 font-medium"
+                data-translate-key="admin_tab_analytics"
+              >
+                Analytiques
+              </button>
+            </nav>
+          </div> -->
+
+          <!-- Reports Tab -->
+          <!-- <div id="adminReports" class="admin-tab-content p-6">
+            <div class="space-y-6" id="adminReportsContainer"> -->
+              <!-- Reports will be populated by JavaScript -->
+            <!-- </div>
+          </div> -->
+
+          <!-- Content Tab -->
+          <!-- <div id="adminContent" class="admin-tab-content p-6 hidden">
+            <div class="space-y-6" id="adminContentContainer"> -->
+              <!-- Content will be populated by JavaScript -->
+            <!-- </div>
+          </div> -->
+
+          <!-- Users Tab -->
+          <!-- <div id="adminUsers" class="admin-tab-content p-6 hidden">
+            <div class="overflow-x-auto">
+              <table class="min-w-full table-auto">
+                <thead>
+                  <tr class="bg-gray-50">
+                    <th
+                      class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                      data-translate-key="user_id"
+                    >
+                      ID
+                    </th>
+                    <th
+                      class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                      data-translate-key="username"
+                    >
+                      Nom d'utilisateur
+                    </th>
+                    <th
+                      class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                      data-translate-key="email"
+                    >
+                      Email
+                    </th>
+                    <th
+                      class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                      data-translate-key="join_date"
+                    >
+                      Date d'inscription
+                    </th>
+                    <th
+                      class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                      data-translate-key="status"
+                    >
+                      Statut
+                    </th>
+                    <th
+                      class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                      data-translate-key="actions"
+                    >
+                      Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="adminUsersTable"
+                  class="bg-white divide-y divide-gray-200"
+                > -->
+                  <!-- Users will be populated by JavaScript -->
+                <!-- </tbody>
+              </table>
+            </div>
+          </div> -->
+
+          <!-- Analytics Tab -->
+          <div id="adminAnalytics" class="admin-tab-content p-6 hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div class="bg-gray-50 rounded-lg p-6">
+                <h3
+                  class="text-lg font-semibold mb-4"
+                  data-translate-key="reports_by_category"
+                >
+                  Signalements par catÃ©gorie
+                </h3>
+                <div class="chart-container">
+                  <canvas id="reportsChart"></canvas>
+                </div>
+              </div>
+              <div class="bg-gray-50 rounded-lg p-6">
+                <h3
+                  class="text-lg font-semibold mb-4"
+                  data-translate-key="monthly_activity"
+                >
+                  ActivitÃ© mensuelle
+                </h3>
+                <div class="chart-container">
+                  <canvas id="activityChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- Contact/Legal Section -->
+    <footer class="bg-gray-800 text-white py-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <div class="flex items-center space-x-2 mb-4">
+              <i class="fas fa-shield-alt text-2xl"></i>
+              <h3 class="text-xl font-bold">CyberShield</h3>
+            </div>
+            <p class="text-gray-300" data-translate-key="footer_description">
+              Votre plateforme de confiance pour signaler et combattre les
+              menaces cybernÃ©tiques.
+            </p>
+          </div>
+
+          <div>
+            <h4
+              class="text-lg font-semibold mb-4"
+              data-translate-key="footer_links"
+            >
+              Liens utiles
+            </h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-300 hover:text-white transition-colors"
+                  data-translate-key="footer_privacy"
+                  >Politique de confidentialitÃ©</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-300 hover:text-white transition-colors"
+                  data-translate-key="footer_terms"
+                  >Conditions d'utilisation</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-300 hover:text-white transition-colors"
+                  data-translate-key="footer_disclaimer"
+                  >Avis de non-responsabilitÃ©</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4
+              class="text-lg font-semibold mb-4"
+              data-translate-key="footer_contact"
+            >
+              Contact
+            </h4>
+            <ul class="space-y-2">
+              <li class="text-gray-300">
+                <i class="fas fa-envelope mr-2"></i>contact@cybershield.com
+              </li>
+              <li class="text-gray-300">
+                <i class="fas fa-phone mr-2"></i>+33 1 23 45 67 89
+              </li>
+              <li class="text-gray-300">
+                <i class="fas fa-map-marker-alt mr-2"></i>Paris, France
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4
+              class="text-lg font-semibold mb-4"
+              data-translate-key="footer_social"
+            >
+              RÃ©seaux sociaux
+            </h4>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="text-gray-300 hover:text-white transition-colors"
+                ><i class="fab fa-twitter text-xl"></i
+              ></a>
+              <a
+                href="#"
+                class="text-gray-300 hover:text-white transition-colors"
+                ><i class="fab fa-linkedin text-xl"></i
+              ></a>
+              <a
+                href="#"
+                class="text-gray-300 hover:text-white transition-colors"
+                ><i class="fab fa-github text-xl"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+          <p class="text-gray-300" data-translate-key="footer_copyright">
+            &copy; 2024 CyberShield. Tous droits rÃ©servÃ©s.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+      // Translations
+      const translations = {
+        fr: {
+          nav_home: "Accueil",
+          nav_report: "Signaler",
+          nav_blog: "Blog",
+          nav_archive: "Archive",
+          nav_projects: "Projets",
+          nav_resources: "Ressources",
+          nav_admin: "Admin",
+          hero_title: "ProtÃ©gez-vous contre les menaces cybernÃ©tiques",
+          hero_subtitle:
+            "Signalez les arnaques, partagez vos connaissances, et aidez la communautÃ© Ã  rester en sÃ©curitÃ©",
+          hero_report_btn: "Signaler une menace",
+          hero_blog_btn: "Lire le blog",
+          stat_reports: "Signalements",
+          stat_resolved: "Menaces rÃ©solues",
+          stat_users: "Utilisateurs actifs",
+          stat_prevented: "Pertes Ã©vitÃ©es",
+          recent_reports_title: "Signalements récents",
+          trending_articles_title: "Articles tendance",
+          report_title: "Signaler une arnaque ou une menace",
+          report_subtitle:
+            "Aidez la communauté en signalant les menaces cybernétiques que vous avez rencontrées",
+          report_title_label: "Titre du signalement",
+          report_category_label: "Catégorie",
+          report_category_select: "Sélectionnez une catégorie",
+          category_phishing: "Hameçonnage (Phishing)",
+          category_malware: "Logiciel malveillant",
+          category_impersonation: "Usurpation d'identité",
+          category_fraud: "Fraude financière",
+          category_social: "Ingénierie sociale",
+          category_other: "Autre",
+          report_description_label: "Description détaillée",
+          report_evidence_label: "Preuves (captures d'écran, liens, etc.)",
+          report_location_label: "Localisation (optionnel)",
+          report_anonymous: "Signalement anonyme",
+          report_submit: "Soumettre le signalement",
+          blog_title: "Blog Cybersécurité",
+          blog_new_post: "Nouvel article",
+          blog_editor_title: "Éditeur d'article",
+          blog_post_title: "Titre de l'article",
+          blog_post_category: "Catégorie",
+          blog_cat_investigation: "Investigation",
+          blog_cat_education: "Éducation",
+          blog_cat_analysis: "Analyse",
+          blog_cat_news: "Actualités",
+          blog_post_content: "Contenu",
+          blog_post_tags: "Tags (séparés par des virgules)",
+          cancel: "Annuler",
+          publish: "Publier",
+          archive_title: "Archive des menaces",
+          search_keyword: "Mot-clé",
+          filter_category: "Catégorie",
+          all_categories: "Toutes les catégories",
+          filter_date_from: "Date de début",
+          filter_date_to: "Date de fin",
+          projects_title: "Projets de la communauté",
+          projects_subtitle:
+            "Découvrez et partagez des outils de cybersécurité, recherches et projets",
+          projects_new: "Nouveau projet",
+          all: "Tous",
+          tools: "Outils",
+          research: "Recherche",
+          forensics: "Investigation numérique",
+          osint: "OSINT",
+          project_editor_title: "Éditeur de projet",
+          project_title: "Titre du projet",
+          project_category: "Catégorie",
+          project_description: "Description",
+          project_github: "Lien GitHub/GitLab",
+          project_demo: "Lien de démonstration",
+          project_tags: "Tags (séparés par des virgules)",
+          project_private: "Projet privé",
+          save_project: "Enregistrer le projet",
+          resources_title: "Ressources éducatives",
+          prevention_title: "Guides de prévention",
+          guide_phishing: "Comment reconnaître le phishing",
+          guide_passwords: "Créer des mots de passe sécurisés",
+          guide_2fa: "Configurer l'authentification à deux facteurs",
+          guide_social: "Se protéger de l'ingénierie sociale",
+          guide_wifi: "Sécuriser sa connexion Wi-Fi",
+          recovery_title: "Guides de récupération",
+          recovery_account: "Récupérer un compte compromis",
+          recovery_identity: "Signaler une usurpation d'identité",
+          recovery_malware: "Nettoyer un système infecté",
+          recovery_fraud: "Contacter les autorités pour fraude",
+          recovery_data: "Récupérer des données perdues",
+          tools_title: "Outils de sécurité",
+          tool_antivirus: "Antivirus recommandés",
+          tool_password: "Gestionnaires de mots de passe",
+          tool_vpn: "Services VPN fiables",
+          tool_email: "Clients email sécurisés",
+          tool_browser: "Extensions de sécurité navigateur",
+          videos_title: "Vidéos éducatives",
+          video1_title: "Les bases de la cybersécurité",
+          video1_desc:
+            "Introduction aux concepts fondamentaux de la sécurité informatique",
+          video2_title: "Reconnaître les tentatives de phishing",
+          video2_desc:
+            "Comment identifier et éviter les emails et sites frauduleux",
+          video3_title: "Sécurité des appareils mobiles",
+          video3_desc:
+            "Protéger ses smartphones et tablettes contre les menaces",
+          admin_title: "Tableau de bord administrateur",
+          pending_reports: "Signalements en attente",
+          draft_posts: "Articles en brouillon",
+          active_users_today: "Utilisateurs actifs aujourd'hui",
+          flagged_content: "Contenus signalés",
+          admin_tab_reports: "Signalements",
+          admin_tab_content: "Contenu",
+          admin_tab_users: "Utilisateurs",
+          admin_tab_analytics: "Analytiques",
+          user_id: "ID",
+          username: "Nom d'utilisateur",
+          email: "Email",
+          join_date: "Date d'inscription",
+          status: "Statut",
+          actions: "Actions",
+          reports_by_category: "Signalements par catégorie",
+          monthly_activity: "Activité mensuelle",
+          footer_description:
+            "Votre plateforme de confiance pour signaler et combattre les menaces cybernétiques.",
+          footer_links: "Liens utiles",
+          footer_privacy: "Politique de confidentialité",
+          footer_terms: "Conditions d'utilisation",
+          footer_disclaimer: "Avis de non-responsabilité",
+          footer_contact: "Contact",
+          footer_social: "Réseaux sociaux",
+          footer_copyright: "© 2024 CyberShield. Tous droits réservés.",
+        },
+        en: {
+          nav_home: "Home",
+          nav_report: "Report",
+          nav_blog: "Blog",
+          nav_archive: "Archive",
+          nav_projects: "Projects",
+          nav_resources: "Resources",
+          nav_admin: "Admin",
+          hero_title: "Protect yourself against cyber threats",
+          hero_subtitle:
+            "Report scams, share your knowledge, and help the community stay safe",
+          hero_report_btn: "Report a threat",
+          hero_blog_btn: "Read blog",
+          stat_reports: "Reports",
+          stat_resolved: "Resolved threats",
+          stat_users: "Active users",
+          stat_prevented: "Prevented losses",
+          recent_reports_title: "Recent reports",
+          trending_articles_title: "Trending articles",
+          report_title: "Report a scam or threat",
+          report_subtitle:
+            "Help the community by reporting cyber threats you've encountered",
+          report_title_label: "Report title",
+          report_category_label: "Category",
+          report_category_select: "Select a category",
+          category_phishing: "Phishing",
+          category_malware: "Malware",
+          category_impersonation: "Identity theft",
+          category_fraud: "Financial fraud",
+          category_social: "Social engineering",
+          category_other: "Other",
+          report_description_label: "Detailed description",
+          report_evidence_label: "Evidence (screenshots, links, etc.)",
+          report_location_label: "Location (optional)",
+          report_anonymous: "Anonymous report",
+          report_submit: "Submit report",
+          blog_title: "Cybersecurity Blog",
+          blog_new_post: "New article",
+          blog_editor_title: "Article editor",
+          blog_post_title: "Article title",
+          blog_post_category: "Category",
+          blog_cat_investigation: "Investigation",
+          blog_cat_education: "Education",
+          blog_cat_analysis: "Analysis",
+          blog_cat_news: "News",
+          blog_post_content: "Content",
+          blog_post_tags: "Tags (comma separated)",
+          cancel: "Cancel",
+          publish: "Publish",
+          archive_title: "Threat archive",
+          search_keyword: "Keyword",
+          filter_category: "Category",
+          all_categories: "All categories",
+          filter_date_from: "From date",
+          filter_date_to: "To date",
+          projects_title: "Community projects",
+          projects_subtitle:
+            "Discover and share cybersecurity tools, research and projects",
+          projects_new: "New project",
+          all: "All",
+          tools: "Tools",
+          research: "Research",
+          forensics: "Digital forensics",
+          osint: "OSINT",
+          project_editor_title: "Project editor",
+          project_title: "Project title",
+          project_category: "Category",
+          project_description: "Description",
+          project_github: "GitHub/GitLab link",
+          project_demo: "Demo link",
+          project_tags: "Tags (comma separated)",
+          project_private: "Private project",
+          save_project: "Save project",
+          resources_title: "Educational resources",
+          prevention_title: "Prevention guides",
+          guide_phishing: "How to recognize phishing",
+          guide_passwords: "Create secure passwords",
+          guide_2fa: "Set up two-factor authentication",
+          guide_social: "Protect against social engineering",
+          guide_wifi: "Secure your Wi-Fi connection",
+          recovery_title: "Recovery guides",
+          recovery_account: "Recover a compromised account",
+          recovery_identity: "Report identity theft",
+          recovery_malware: "Clean an infected system",
+          recovery_fraud: "Contact authorities for fraud",
+          recovery_data: "Recover lost data",
+          tools_title: "Security tools",
+          tool_antivirus: "Recommended antivirus",
+          tool_password: "Password managers",
+          tool_vpn: "Reliable VPN services",
+          tool_email: "Secure email clients",
+          tool_browser: "Browser security extensions",
+          videos_title: "Educational videos",
+          video1_title: "Cybersecurity basics",
+          video1_desc: "Introduction to fundamental computer security concepts",
+          video2_title: "Recognizing phishing attempts",
+          video2_desc:
+            "How to identify and avoid fraudulent emails and websites",
+          video3_title: "Mobile device security",
+          video3_desc: "Protect your smartphones and tablets against threats",
+          admin_title: "Administrator dashboard",
+          pending_reports: "Pending reports",
+          draft_posts: "Draft posts",
+          active_users_today: "Active users today",
+          flagged_content: "Flagged content",
+          admin_tab_reports: "Reports",
+          admin_tab_content: "Content",
+          admin_tab_users: "Users",
+          admin_tab_analytics: "Analytics",
+          user_id: "ID",
+          username: "Username",
+          email: "Email",
+          join_date: "Join date",
+          status: "Status",
+          actions: "Actions",
+          reports_by_category: "Reports by category",
+          monthly_activity: "Monthly activity",
+          footer_description:
+            "Your trusted platform to report and fight cyber threats.",
+          footer_links: "Useful links",
+          footer_privacy: "Privacy policy",
+          footer_terms: "Terms of use",
+          footer_disclaimer: "Disclaimer",
+          footer_contact: "Contact",
+          footer_social: "Social media",
+          footer_copyright: "2024 CyberShield. All rights reserved.",
+        },
+        es: {
+          nav_home: "Inicio",
+          nav_report: "Reportar",
+          nav_blog: "Blog",
+          nav_archive: "Archivo",
+          nav_projects: "Proyectos",
+          nav_resources: "Recursos",
+          nav_admin: "Admin",
+          hero_title: "ProtÃ©gete contra las amenazas cibernÃ©ticas",
+          hero_subtitle:
+            "Reporta estafas, comparte tu conocimiento y ayuda a la comunidad a mantenerse segura",
+          hero_report_btn: "Reportar una amenaza",
+          hero_blog_btn: "Leer blog",
+          stat_reports: "Reportes",
+          stat_resolved: "Amenazas resueltas",
+          stat_users: "Usuarios activos",
+          stat_prevented: "PÃ©rdidas evitadas",
+          recent_reports_title: "Reportes recientes",
+          trending_articles_title: "ArtÃ­culos destacados",
+          report_title: "Reportar una estafa o amenaza",
+          report_subtitle:
+            "Ayuda a la comunidad reportando las amenazas cibernÃ©ticas que has encontrado",
+          report_title_label: "TÃ­tulo del reporte",
+          report_category_label: "CategorÃ­a",
+          report_category_select: "Selecciona una categorÃ­a",
+          category_phishing: "Phishing",
+          category_malware: "Malware",
+          category_impersonation: "SuplantaciÃ³n de identidad",
+          category_fraud: "Fraude financiero",
+          category_social: "IngenierÃ­a social",
+          category_other: "Otro",
+          report_description_label: "DescripciÃ³n detallada",
+          report_evidence_label: "Evidencia (capturas, enlaces, etc.)",
+          report_location_label: "UbicaciÃ³n (opcional)",
+          report_anonymous: "Reporte anÃ³nimo",
+          report_submit: "Enviar reporte",
+          blog_title: "Blog de Ciberseguridad",
+          blog_new_post: "Nuevo artÃ­culo",
+          blog_editor_title: "Editor de artÃ­culo",
+          blog_post_title: "TÃ­tulo del artÃ­culo",
+          blog_post_category: "CategorÃ­a",
+          blog_cat_investigation: "InvestigaciÃ³n",
+          blog_cat_education: "EducaciÃ³n",
+          blog_cat_analysis: "AnÃ¡lisis",
+          blog_cat_news: "Noticias",
+          blog_post_content: "Contenido",
+          blog_post_tags: "Etiquetas (separadas por comas)",
+          cancel: "Cancelar",
+          publish: "Publicar",
+          archive_title: "Archivo de amenazas",
+          search_keyword: "Palabra clave",
+          filter_category: "CategorÃ­a",
+          all_categories: "Todas las categorÃ­as",
+          filter_date_from: "Fecha desde",
+          filter_date_to: "Fecha hasta",
+          projects_title: "Proyectos de la comunidad",
+          projects_subtitle:
+            "Descubre y comparte herramientas de ciberseguridad, investigaciÃ³n y proyectos",
+          projects_new: "Nuevo proyecto",
+          all: "Todos",
+          tools: "Herramientas",
+          research: "InvestigaciÃ³n",
+          forensics: "InformÃ¡tica forense",
+          osint: "OSINT",
+          project_editor_title: "Editor de proyecto",
+          project_title: "TÃ­tulo del proyecto",
+          project_category: "CategorÃ­a",
+          project_description: "DescripciÃ³n",
+          project_github: "Enlace GitHub/GitLab",
+          project_demo: "Enlace de demostraciÃ³n",
+          project_tags: "Etiquetas (separadas por comas)",
+          project_private: "Proyecto privado",
+          save_project: "Guardar proyecto",
+          resources_title: "Recursos educativos",
+          prevention_title: "GuÃ­as de prevenciÃ³n",
+          guide_phishing: "CÃ³mo reconocer el phishing",
+          guide_passwords: "Crear contraseÃ±as seguras",
+          guide_2fa: "Configurar autenticaciÃ³n de dos factores",
+          guide_social: "Protegerse de la ingenierÃ­a social",
+          guide_wifi: "Asegurar tu conexiÃ³n Wi-Fi",
+          recovery_title: "GuÃ­as de recuperaciÃ³n",
+          recovery_account: "Recuperar una cuenta comprometida",
+          recovery_identity: "Reportar suplantaciÃ³n de identidad",
+          recovery_malware: "Limpiar un sistema infectado",
+          recovery_fraud: "Contactar autoridades por fraude",
+          recovery_data: "Recuperar datos perdidos",
+          tools_title: "Herramientas de seguridad",
+          tool_antivirus: "Antivirus recomendados",
+          tool_password: "Gestores de contraseÃ±as",
+          tool_vpn: "Servicios VPN confiables",
+          tool_email: "Clientes de email seguros",
+          tool_browser: "Extensiones de seguridad del navegador",
+          videos_title: "Videos educativos",
+          video1_title: "Fundamentos de ciberseguridad",
+          video1_desc:
+            "IntroducciÃ³n a los conceptos fundamentales de seguridad informÃ¡tica",
+          video2_title: "Reconocer intentos de phishing",
+          video2_desc:
+            "CÃ³mo identificar y evitar emails y sitios fraudulentos",
+          video3_title: "Seguridad de dispositivos mÃ³viles",
+          video3_desc: "Protege tus smartphones y tabletas contra amenazas",
+          admin_title: "Panel de administrador",
+          pending_reports: "Reportes pendientes",
+          draft_posts: "ArtÃ­culos en borrador",
+          active_users_today: "Usuarios activos hoy",
+          flagged_content: "Contenido marcado",
+          admin_tab_reports: "Reportes",
+          admin_tab_content: "Contenido",
+          admin_tab_users: "Usuarios",
+          admin_tab_analytics: "AnalÃ­ticas",
+          user_id: "ID",
+          username: "Nombre de usuario",
+          email: "Email",
+          join_date: "Fecha de registro",
+          status: "Estado",
+          actions: "Acciones",
+          reports_by_category: "Reportes por categorÃ­a",
+          monthly_activity: "Actividad mensual",
+          footer_description:
+            "Tu plataforma confiable para reportar y combatir amenazas cibernÃ©ticas.",
+          footer_links: "Enlaces Ãºtiles",
+          footer_privacy: "PolÃ­tica de privacidad",
+          footer_terms: "TÃ©rminos de uso",
+          footer_disclaimer: "Descargo de responsabilidad",
+          footer_contact: "Contacto",
+          footer_social: "Redes sociales",
+          footer_copyright:
+            "Â© 2024 CyberShield. Todos los derechos reservados.",
+        },
+        pt: {
+          nav_home: "InÃ­cio",
+          nav_report: "Denunciar",
+          nav_blog: "Blog",
+          nav_archive: "Arquivo",
+          nav_projects: "Projetos",
+          nav_resources: "Recursos",
+          nav_admin: "Admin",
+          hero_title: "Proteja-se contra ameaÃ§as cibernÃ©ticas",
+          hero_subtitle:
+            "Denuncie golpes, compartilhe seu conhecimento e ajude a comunidade a permanecer segura",
+          hero_report_btn: "Denunciar uma ameaÃ§a",
+          hero_blog_btn: "Ler blog",
+          stat_reports: "DenÃºncias",
+          stat_resolved: "AmeaÃ§as resolvidas",
+          stat_users: "UsuÃ¡rios ativos",
+          stat_prevented: "Perdas evitadas",
+          recent_reports_title: "DenÃºncias recentes",
+          trending_articles_title: "Artigos em destaque",
+          report_title: "Denunciar um golpe ou ameaÃ§a",
+          report_subtitle:
+            "Ajude a comunidade denunciando as ameaÃ§as cibernÃ©ticas que vocÃª encontrou",
+          report_title_label: "TÃ­tulo da denÃºncia",
+          report_category_label: "Categoria",
+          report_category_select: "Selecione uma categoria",
+          category_phishing: "Phishing",
+          category_malware: "Malware",
+          category_impersonation: "Roubo de identidade",
+          category_fraud: "Fraude financeira",
+          category_social: "Engenharia social",
+          category_other: "Outro",
+          report_description_label: "DescriÃ§Ã£o detalhada",
+          report_evidence_label: "EvidÃªncias (capturas, links, etc.)",
+          report_location_label: "LocalizaÃ§Ã£o (opcional)",
+          report_anonymous: "DenÃºncia anÃ´nima",
+          report_submit: "Enviar denÃºncia",
+          blog_title: "Blog de CiberseguranÃ§a",
+          blog_new_post: "Novo artigo",
+          blog_editor_title: "Editor de artigo",
+          blog_post_title: "TÃ­tulo do artigo",
+          blog_post_category: "Categoria",
+          blog_cat_investigation: "InvestigaÃ§Ã£o",
+          blog_cat_education: "EducaÃ§Ã£o",
+          blog_cat_analysis: "AnÃ¡lise",
+          blog_cat_news: "NotÃ­cias",
+          blog_post_content: "ConteÃºdo",
+          blog_post_tags: "Tags (separadas por vÃ­rgulas)",
+          cancel: "Cancelar",
+          publish: "Publicar",
+          archive_title: "Arquivo de ameaÃ§as",
+          search_keyword: "Palavra-chave",
+          filter_category: "Categoria",
+          all_categories: "Todas as categorias",
+          filter_date_from: "Data de inÃ­cio",
+          filter_date_to: "Data final",
+          projects_title: "Projetos da comunidade",
+          projects_subtitle:
+            "Descubra e compartilhe ferramentas de ciberseguranÃ§a, pesquisas e projetos",
+          projects_new: "Novo projeto",
+          all: "Todos",
+          tools: "Ferramentas",
+          research: "Pesquisa",
+          forensics: "Forense digital",
+          osint: "OSINT",
+          project_editor_title: "Editor de projeto",
+          project_title: "TÃ­tulo do projeto",
+          project_category: "Categoria",
+          project_description: "DescriÃ§Ã£o",
+          project_github: "Link GitHub/GitLab",
+          project_demo: "Link de demonstraÃ§Ã£o",
+          project_tags: "Tags (separadas por vÃ­rgulas)",
+          project_private: "Projeto privado",
+          save_project: "Salvar projeto",
+          resources_title: "Recursos educativos",
+          prevention_title: "Guias de prevenÃ§Ã£o",
+          guide_phishing: "Como reconhecer phishing",
+          guide_passwords: "Criar senhas seguras",
+          guide_2fa: "Configurar autenticaÃ§Ã£o de dois fatores",
+          guide_social: "Proteger-se da engenharia social",
+          guide_wifi: "Proteger sua conexÃ£o Wi-Fi",
+          recovery_title: "Guias de recuperaÃ§Ã£o",
+          recovery_account: "Recuperar uma conta comprometida",
+          recovery_identity: "Denunciar roubo de identidade",
+          recovery_malware: "Limpar um sistema infectado",
+          recovery_fraud: "Contatar autoridades por fraude",
+          recovery_data: "Recuperar dados perdidos",
+          tools_title: "Ferramentas de seguranÃ§a",
+          tool_antivirus: "AntivÃ­rus recomendados",
+          tool_password: "Gerenciadores de senha",
+          tool_vpn: "ServiÃ§os VPN confiÃ¡veis",
+          tool_email: "Clientes de email seguros",
+          tool_browser: "ExtensÃµes de seguranÃ§a do navegador",
+          videos_title: "VÃ­deos educativos",
+          video1_title: "Fundamentos de ciberseguranÃ§a",
+          video1_desc:
+            "IntroduÃ§Ã£o aos conceitos fundamentais de seguranÃ§a da informaÃ§Ã£o",
+          video2_title: "Reconhecer tentativas de phishing",
+          video2_desc: "Como identificar e evitar emails e sites fraudulentos",
+          video3_title: "SeguranÃ§a de dispositivos mÃ³veis",
+          video3_desc: "Proteja seus smartphones e tablets contra ameaÃ§as",
+          admin_title: "Painel do administrador",
+          pending_reports: "DenÃºncias pendentes",
+          draft_posts: "Artigos em rascunho",
+          active_users_today: "UsuÃ¡rios ativos hoje",
+          flagged_content: "ConteÃºdo sinalizado",
+          admin_tab_reports: "DenÃºncias",
+          admin_tab_content: "ConteÃºdo",
+          admin_tab_users: "UsuÃ¡rios",
+          admin_tab_analytics: "AnalÃ­ticas",
+          user_id: "ID",
+          username: "Nome de usuÃ¡rio",
+          email: "Email",
+          join_date: "Data de cadastro",
+          status: "Status",
+          actions: "AÃ§Ãµes",
+          reports_by_category: "DenÃºncias por categoria",
+          monthly_activity: "Atividade mensal",
+          footer_description:
+            "Sua plataforma confiÃ¡vel para denunciar e combater ameaÃ§as cibernÃ©ticas.",
+          footer_links: "Links Ãºteis",
+          footer_privacy: "PolÃ­tica de privacidade",
+          footer_terms: "Termos de uso",
+          footer_disclaimer: "IsenÃ§Ã£o de responsabilidade",
+          footer_contact: "Contato",
+          footer_social: "Redes sociais",
+          footer_copyright:
+            "© 2024 CyberShield. Todos os direitos reservados.",
+        },
+      };
+
+      let currentLanguage = "fr";
+      let currentSection = "home";
+      let reportsData = [];
+      let blogPosts = [];
+      let projects = [];
+
+      // Initialize application
+      document.addEventListener("DOMContentLoaded", function () {
+        initializeData();
+        loadHome();
+        loadReports();
+        loadBlogPosts();
+        loadProjects();
+        loadAdminData();
+        createCharts();
+      });
+
+      // Language switching
+      function changeLanguage(lang) {
+        currentLanguage = lang;
+        document.documentElement.lang = lang;
+        updateTranslations();
+      }
+
+      function updateTranslations() {
+        const elements = document.querySelectorAll("[data-translate-key]");
+        elements.forEach((element) => {
+          const key = element.getAttribute("data-translate-key");
+          if (
+            translations[currentLanguage] &&
+            translations[currentLanguage][key]
+          ) {
+            if (element.tagName === "INPUT" && element.type === "button") {
+              element.value = translations[currentLanguage][key];
+            } else if (element.tagName === "OPTION") {
+              element.textContent = translations[currentLanguage][key];
+            } else {
+              element.textContent = translations[currentLanguage][key];
+            }
+          }
+        });
+      }
+
+      // Navigation
+      function showSection(sectionName) {
+        document.querySelectorAll(".section").forEach((section) => {
+          section.classList.remove("active");
+        });
+        document.getElementById(sectionName).classList.add("active");
+        currentSection = sectionName;
+
+        // Update navigation buttons
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.classList.remove("text-blue-600");
+          btn.classList.add("text-gray-600");
+        });
+        event.target.classList.remove("text-gray-600");
+        event.target.classList.add("text-blue-600");
+      }
+
+      // Initialize sample data
+      function initializeData() {
+        // Sample reports data
+        reportsData = [
+          {
+            id: 1,
+            title: "Site de phishing Amazon",
+            category: "phishing",
+            description:
+              "Site web frauduleux imitant Amazon pour voler les identifiants",
+            date: "2024-01-15",
+            status: "resolved",
+            location: "France",
+          },
+          {
+            id: 2,
+            title: "Email de faux support Microsoft",
+            category: "impersonation",
+            description:
+              "Email prÃ©tendant venir du support Microsoft demandant l'accÃ¨s Ã  distance",
+            date: "2024-01-14",
+            status: "pending",
+            location: "Canada",
+          },
+          {
+            id: 3,
+            title: "Malware via piÃ¨ce jointe PDF",
+            category: "malware",
+            description: "Document PDF infectÃ© distribuÃ© par email",
+            date: "2024-01-13",
+            status: "investigating",
+            location: "Belgique",
+          },
+        ];
+
+        // Sample blog posts
+        blogPosts = [
+          {
+            id: 1,
+            title: "Les derniÃ¨res techniques de phishing en 2024",
+            category: "investigation",
+            content:
+              "Analyse approfondie des nouvelles mÃ©thodes utilisÃ©es par les cybercriminels...",
+            tags: ["phishing", "analyse", "2024"],
+            date: "2024-01-15",
+            author: "Expert Security",
+          },
+          {
+            id: 2,
+            title: "Comment sÃ©curiser son entreprise contre les ransomwares",
+            category: "education",
+            content: "Guide complet pour protÃ©ger votre organisation...",
+            tags: ["ransomware", "entreprise", "prÃ©vention"],
+            date: "2024-01-12",
+            author: "CyberShield Team",
+          },
+        ];
+
+        // Sample projects
+        projects = [
+          {
+            id: 1,
+            title: "PhishDetector",
+            category: "tools",
+            description:
+              "Outil d'analyse automatique des URLs suspectes utilisant l'IA",
+            github: "https://github.com/example/phishdetector",
+            demo: "https://demo.phishdetector.com",
+            tags: ["phishing", "ai", "detection"],
+            author: "John Doe",
+            private: false,
+          },
+          {
+            id: 2,
+            title: "Ãtude sur les attaques par ingÃ©nierie sociale",
+            category: "research",
+            description:
+              "Recherche approfondie sur les techniques d'ingÃ©nierie sociale moderne",
+            github: "",
+            demo: "",
+            tags: ["research", "social engineering", "psychology"],
+            author: "Dr. Jane Smith",
+            private: false,
+          },
+        ];
+      }
+
+      // Home page functions
+      function loadHome() {
+        loadRecentReports();
+        loadTrendingArticles();
+      }
+
+      function loadRecentReports() {
+        const container = document.getElementById("recentReportsContainer");
+        const recentReports = reportsData.slice(0, 3);
+
+        container.innerHTML = recentReports
+          .map(
+            (report) => `
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                    <div class="flex items-center mb-3">
+                        <span class="px-3 py-1 text-xs font-semibold rounded-full ${getCategoryColor(
+                          report.category
+                        )}">
+                            ${getCategoryName(report.category)}
+                        </span>
+                        <span class="ml-auto text-sm text-gray-500">${formatDate(
+                          report.date
+                        )}</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">${report.title}</h3>
+                    <p class="text-gray-600 text-sm mb-3">${report.description.substring(
+                      0,
+                      100
+                    )}...</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gray-500">ð ${
+                          report.location
+                        }</span>
+                        <span class="px-2 py-1 text-xs rounded ${getStatusColor(
+                          report.status
+                        )}">
+                            ${getStatusName(report.status)}
+                        </span>
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      function loadTrendingArticles() {
+        const container = document.getElementById("trendingArticlesContainer");
+
+        container.innerHTML = blogPosts
+          .map(
+            (post) => `
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-800">
+                                ${post.category}
+                            </span>
+                            <span class="ml-auto text-sm text-gray-500">${formatDate(
+                              post.date
+                            )}</span>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">${
+                          post.title
+                        }</h3>
+                        <p class="text-gray-600 text-sm mb-3">${post.content.substring(
+                          0,
+                          120
+                        )}...</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">Par ${
+                              post.author
+                            }</span>
+                            <div class="flex flex-wrap gap-1">
+                                ${post.tags
+                                  .slice(0, 2)
+                                  .map(
+                                    (tag) =>
+                                      `<span class="px-2 py-1 text-xs bg-gray-100 text-gray-600 rounded">#${tag}</span>`
+                                  )
+                                  .join("")}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      // Report functions
+      function submitReport(event) {
+        event.preventDefault();
+
+        const formData = {
+          title: document.getElementById("reportTitle").value,
+          category: document.getElementById("reportCategory").value,
+          description: document.getElementById("reportDescription").value,
+          location: document.getElementById("reportLocation").value,
+          anonymous: document.getElementById("anonymousReport").checked,
+          date: new Date().toISOString().split("T")[0],
+        };
+
+        // Add to reports data
+        const newReport = {
+          id: reportsData.length + 1,
+          ...formData,
+          status: "pending",
+        };
+        reportsData.unshift(newReport);
+
+        // Reset form
+        document.getElementById("reportForm").reset();
+
+        // Show success message
+        alert(
+          translations[currentLanguage].report_submit ||
+            "Signalement soumis avec succÃ¨s!"
+        );
+
+        // Refresh displays
+        loadRecentReports();
+        loadArchive();
+      }
+
+      // Blog functions
+      function loadBlogPosts() {
+        const container = document.getElementById("blogPostsContainer");
+
+        container.innerHTML = blogPosts
+          .map(
+            (post) => `
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
+                                ${post.category}
+                            </span>
+                            <span class="ml-auto text-sm text-gray-500">${formatDate(
+                              post.date
+                            )}</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">${
+                          post.title
+                        }</h3>
+                        <p class="text-gray-600 mb-4">${post.content.substring(
+                          0,
+                          150
+                        )}...</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${post.tags
+                              .map(
+                                (tag) =>
+                                  `<span class="px-2 py-1 text-xs bg-gray-100 text-gray-600 rounded">#${tag}</span>`
+                              )
+                              .join("")}
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500">Par ${
+                              post.author
+                            }</span>
+                            <button class="text-blue-600 hover:text-blue-800 font-medium">Lire plus â</button>
+                        </div>
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      function showBlogEditor() {
+        document.getElementById("blogEditorModal").classList.remove("hidden");
+      }
+
+      function closeBlogEditor() {
+        document.getElementById("blogEditorModal").classList.add("hidden");
+        document.getElementById("blogForm").reset();
+      }
+
+      function submitBlogPost(event) {
+        event.preventDefault();
+
+        const formData = {
+          title: document.getElementById("blogTitle").value,
+          category: document.getElementById("blogCategory").value,
+          content: document.getElementById("blogContent").value,
+          tags: document
+            .getElementById("blogTags")
+            .value.split(",")
+            .map((tag) => tag.trim()),
+          date: new Date().toISOString().split("T")[0],
+          author: "Current User",
+        };
+
+        const newPost = {
+          id: blogPosts.length + 1,
+          ...formData,
+        };
+        blogPosts.unshift(newPost);
+
+        closeBlogEditor();
+        loadBlogPosts();
+        alert("Article publiÃ© avec succÃ¨s!");
+      }
+
+      // Archive functions
+      function loadArchive() {
+        const container = document.getElementById("archiveReportsContainer");
+
+        container.innerHTML = reportsData
+          .map(
+            (report) => `
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <h3 class="text-lg font-semibold mr-3">${
+                                  report.title
+                                }</h3>
+                                <span class="px-3 py-1 text-xs font-semibold rounded-full ${getCategoryColor(
+                                  report.category
+                                )}">
+                                    ${getCategoryName(report.category)}
+                                </span>
+                            </div>
+                            <p class="text-gray-600 mb-3">${
+                              report.description
+                            }</p>
+                            <div class="flex items-center text-sm text-gray-500 space-x-4">
+                                <span>ð ${formatDate(report.date)}</span>
+                                <span>ð ${report.location}</span>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 text-xs rounded-full ${getStatusColor(
+                          report.status
+                        )}">
+                            ${getStatusName(report.status)}
+                        </span>
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      function filterReports() {
+        // Implementation for filtering reports
+        loadArchive();
+      }
+
+      // Projects functions
+      function loadProjects() {
+        const container = document.getElementById("projectsContainer");
+
+        container.innerHTML = projects
+          .filter((project) => !project.private)
+          .map(
+            (project) => `
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full ${getProjectCategoryColor(
+                              project.category
+                            )}">
+                                ${project.category.toUpperCase()}
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">${
+                          project.title
+                        }</h3>
+                        <p class="text-gray-600 mb-4">${project.description}</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${project.tags
+                              .map(
+                                (tag) =>
+                                  `<span class="px-2 py-1 text-xs bg-gray-100 text-gray-600 rounded">#${tag}</span>`
+                              )
+                              .join("")}
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500">Par ${
+                              project.author
+                            }</span>
+                            <div class="flex space-x-2">
+                                ${
+                                  project.github
+                                    ? `<a href="${project.github}" class="text-blue-600 hover:text-blue-800"><i class="fab fa-github"></i></a>`
+                                    : ""
+                                }
+                                ${
+                                  project.demo
+                                    ? `<a href="${project.demo}" class="text-green-600 hover:text-green-800"><i class="fas fa-external-link-alt"></i></a>`
+                                    : ""
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      function showProjectEditor() {
+        document
+          .getElementById("projectEditorModal")
+          .classList.remove("hidden");
+      }
+
+      function closeProjectEditor() {
+        document.getElementById("projectEditorModal").classList.add("hidden");
+        document.getElementById("projectForm").reset();
+      }
+
+      function submitProject(event) {
+        event.preventDefault();
+
+        const formData = {
+          title: document.getElementById("projectTitle").value,
+          category: document.getElementById("projectCategory").value,
+          description: document.getElementById("projectDescription").value,
+          github: document.getElementById("projectGithub").value,
+          demo: document.getElementById("projectDemo").value,
+          tags: document
+            .getElementById("projectTags")
+            .value.split(",")
+            .map((tag) => tag.trim()),
+          private: document.getElementById("projectPrivate").checked,
+          author: "Current User",
+        };
+
+        const newProject = {
+          id: projects.length + 1,
+          ...formData,
+        };
+        projects.unshift(newProject);
+
+        closeProjectEditor();
+        loadProjects();
+        alert("Projet enregistrÃ© avec succÃ¨s!");
+      }
+
+      function filterProjects(category) {
+        // Update filter buttons
+        document.querySelectorAll(".project-filter").forEach((btn) => {
+          btn.classList.remove("active", "bg-blue-600", "text-white");
+          btn.classList.add("bg-gray-200", "text-gray-700");
+        });
+        event.target.classList.remove("bg-gray-200", "text-gray-700");
+        event.target.classList.add("active", "bg-blue-600", "text-white");
+
+        // Filter and display projects
+        const filteredProjects =
+          category === "all"
+            ? projects
+            : projects.filter((p) => p.category === category);
+        const container = document.getElementById("projectsContainer");
+
+        container.innerHTML = filteredProjects
+          .filter((project) => !project.private)
+          .map(
+            (project) => `
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full ${getProjectCategoryColor(
+                              project.category
+                            )}">
+                                ${project.category.toUpperCase()}
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">${
+                          project.title
+                        }</h3>
+                        <p class="text-gray-600 mb-4">${project.description}</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${project.tags
+                              .map(
+                                (tag) =>
+                                  `<span class="px-2 py-1 text-xs bg-gray-100 text-gray-600 rounded">#${tag}</span>`
+                              )
+                              .join("")}
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500">Par ${
+                              project.author
+                            }</span>
+                            <div class="flex space-x-2">
+                                ${
+                                  project.github
+                                    ? `<a href="${project.github}" class="text-blue-600 hover:text-blue-800"><i class="fab fa-github"></i></a>`
+                                    : ""
+                                }
+                                ${
+                                  project.demo
+                                    ? `<a href="${project.demo}" class="text-green-600 hover:text-green-800"><i class="fas fa-external-link-alt"></i></a>`
+                                    : ""
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+    //   // Admin functions
+    //   function loadAdminData() {
+    //     loadAdminReports();
+    //     loadAdminContent();
+    //     loadAdminUsers();
+    //   }
+
+    //   function loadAdminReports() {
+    //     const container = document.getElementById("adminReportsContainer");
+    //     const pendingReports = reportsData.filter(
+    //       (report) => report.status === "pending"
+    //     );
+
+    //     container.innerHTML = pendingReports
+    //       .map(
+    //         (report) => `
+    //             <div class="border rounded-lg p-4">
+    //                 <div class="flex items-start justify-between">
+    //                     <div class="flex-1">
+    //                         <h4 class="font-semibold mb-2">${report.title}</h4>
+    //                         <p class="text-gray-600 text-sm mb-2">${
+    //                           report.description
+    //                         }</p>
+    //                         <div class="text-xs text-gray-500">
+    //                             ${formatDate(report.date)} â¢ ${
+    //           report.category
+    //         } â¢ ${report.location}
+    //                         </div>
+    //                     </div>
+    //                     <div class="flex space-x-2 ml-4">
+    //                         <button onclick="approveReport(${
+    //                           report.id
+    //                         })" class="px-3 py-1 text-xs bg-green-600 text-white rounded hover:bg-green-700">
+    //                             Approuver
+    //                         </button>
+    //                         <button onclick="rejectReport(${
+    //                           report.id
+    //                         })" class="px-3 py-1 text-xs bg-red-600 text-white rounded hover:bg-red-700">
+    //                             Rejeter
+    //                         </button>
+    //                     </div>
+    //                 </div>
+    //             </div>
+    //         `
+    //       )
+    //       .join("");
+    //   }
+
+    //   function loadAdminContent() {
+    //     const container = document.getElementById("adminContentContainer");
+
+    //     container.innerHTML = blogPosts
+    //       .map(
+    //         (post) => `
+    //             <div class="border rounded-lg p-4">
+    //                 <div class="flex items-start justify-between">
+    //                     <div class="flex-1">
+    //                         <h4 class="font-semibold mb-2">${post.title}</h4>
+    //                         <p class="text-gray-600 text-sm mb-2">${post.content.substring(
+    //                           0,
+    //                           100
+    //                         )}...</p>
+    //                         <div class="text-xs text-gray-500">
+    //                             ${formatDate(post.date)} â¢ ${
+    //           post.category
+    //         } â¢ Par ${post.author}
+    //                         </div>
+    //                     </div>
+    //                     <div class="flex space-x-2 ml-4">
+    //                         <button class="px-3 py-1 text-xs bg-blue-600 text-white rounded hover:bg-blue-700">
+    //                             Modifier
+    //                         </button>
+    //                         <button class="px-3 py-1 text-xs bg-red-600 text-white rounded hover:bg-red-700">
+    //                             Supprimer
+    //                         </button>
+    //                     </div>
+    //                 </div>
+    //             </div>
+    //         `
+    //       )
+    //       .join("");
+    //   }
+
+    //   function loadAdminUsers() {
+    //     const tbody = document.getElementById("adminUsersTable");
+    //     const sampleUsers = [
+    //       {
+    //         id: 1,
+    //         username: "john_doe",
+    //         email: "john@example.com",
+    //         joinDate: "2024-01-10",
+    //         status: "active",
+    //       },
+    //       {
+    //         id: 2,
+    //         username: "jane_smith",
+    //         email: "jane@example.com",
+    //         joinDate: "2024-01-08",
+    //         status: "active",
+    //       },
+    //       {
+    //         id: 3,
+    //         username: "security_expert",
+    //         email: "expert@example.com",
+    //         joinDate: "2024-01-05",
+    //         status: "admin",
+    //       },
+    //     ];
+
+    //     tbody.innerHTML = sampleUsers
+    //       .map(
+    //         (user) => `
+    //             <tr>
+    //                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${
+    //                   user.id
+    //                 }</td>
+    //                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${
+    //                   user.username
+    //                 }</td>
+    //                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${
+    //                   user.email
+    //                 }</td>
+    //                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${formatDate(
+    //                   user.joinDate
+    //                 )}</td>
+    //                 <td class="px-6 py-4 whitespace-nowrap">
+    //                     <span class="px-2 py-1 text-xs rounded-full ${
+    //                       user.status === "admin"
+    //                         ? "bg-purple-100 text-purple-800"
+    //                         : "bg-green-100 text-green-800"
+    //                     }">
+    //                         ${user.status}
+    //                     </span>
+    //                 </td>
+    //                 <td class="px-6 py-4 whitespace-nowrap text-sm">
+    //                     <button class="text-blue-600 hover:text-blue-900 mr-2">Modifier</button>
+    //                     <button class="text-red-600 hover:text-red-900">Suspendre</button>
+    //                 </td>
+    //             </tr>
+    //         `
+    //       )
+    //       .join("");
+    //   }
+
+    //   function showAdminTab(tabName) {
+    //     // Update tab buttons
+    //     document.querySelectorAll(".admin-tab").forEach((tab) => {
+    //       tab.classList.remove(
+    //         "border-b-2",
+    //         "border-blue-600",
+    //         "text-blue-600"
+    //       );
+    //       tab.classList.add("text-gray-500");
+    //     });
+    //     event.target.classList.remove("text-gray-500");
+    //     event.target.classList.add(
+    //       "border-b-2",
+    //       "border-blue-600",
+    //       "text-blue-600"
+    //     );
+
+    //     // Show/hide content
+    //     document.querySelectorAll(".admin-tab-content").forEach((content) => {
+    //       content.classList.add("hidden");
+    //     });
+    //     document
+    //       .getElementById(
+    //         `admin${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`
+    //       )
+    //       .classList.remove("hidden");
+    //   }
+
+    //   function approveReport(reportId) {
+    //     const report = reportsData.find((r) => r.id === reportId);
+    //     if (report) {
+    //       report.status = "approved";
+    //       loadAdminReports();
+    //       alert("Signalement approuvÃ©");
+    //     }
+    //   }
+
+    //   function rejectReport(reportId) {
+    //     const reportIndex = reportsData.findIndex((r) => r.id === reportId);
+    //     if (reportIndex > -1) {
+    //       reportsData.splice(reportIndex, 1);
+    //       loadAdminReports();
+    //       alert("Signalement rejetÃ©");
+    //     }
+    //   }
+
+      // Charts
+      function createCharts() {
+        // Reports by category chart
+        const reportsCtx = document.getElementById("reportsChart");
+        if (reportsCtx) {
+          new Chart(reportsCtx, {
+            type: "doughnut",
+            data: {
+              labels: ["Phishing", "Malware", "Usurpation", "Fraude", "Autre"],
+              datasets: [
+                {
+                  data: [35, 25, 20, 15, 5],
+                  backgroundColor: [
+                    "#3B82F6",
+                    "#EF4444",
+                    "#F59E0B",
+                    "#10B981",
+                    "#6B7280",
+                  ],
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+            },
+          });
+        }
+
+        // Monthly activity chart
+        const activityCtx = document.getElementById("activityChart");
+        if (activityCtx) {
+          new Chart(activityCtx, {
+            type: "line",
+            data: {
+              labels: ["Jan", "FÃ©v", "Mar", "Avr", "Mai", "Jun"],
+              datasets: [
+                {
+                  label: "Signalements",
+                  data: [65, 89, 112, 87, 134, 156],
+                  borderColor: "#3B82F6",
+                  backgroundColor: "rgba(59, 130, 246, 0.1)",
+                  tension: 0.4,
+                },
+                {
+                  label: "Articles de blog",
+                  data: [12, 19, 15, 23, 18, 25],
+                  borderColor: "#10B981",
+                  backgroundColor: "rgba(16, 185, 129, 0.1)",
+                  tension: 0.4,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                y: {
+                  beginAtZero: true,
+                },
+              },
+            },
+          });
+        }
+      }
+
+      // Utility functions
+      function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString("fr-FR");
+      }
+
+      function getCategoryColor(category) {
+        const colors = {
+          phishing: "bg-blue-100 text-blue-800",
+          malware: "bg-red-100 text-red-800",
+          impersonation: "bg-yellow-100 text-yellow-800",
+          fraud: "bg-green-100 text-green-800",
+          social_engineering: "bg-purple-100 text-purple-800",
+          other: "bg-gray-100 text-gray-800",
+        };
+        return colors[category] || colors.other;
+      }
+
+      function getCategoryName(category) {
+        const names = {
+          phishing: "Phishing",
+          malware: "Malware",
+          impersonation: "Usurpation",
+          fraud: "Fraude",
+          social_engineering: "IngÃ©nierie sociale",
+          other: "Autre",
+        };
+        return names[category] || category;
+      }
+
+      function getStatusColor(status) {
+        const colors = {
+          pending: "bg-yellow-100 text-yellow-800",
+          investigating: "bg-blue-100 text-blue-800",
+          resolved: "bg-green-100 text-green-800",
+          rejected: "bg-red-100 text-red-800",
+        };
+        return colors[status] || colors.pending;
+      }
+
+      function getStatusName(status) {
+        const names = {
+          pending: "En attente",
+          investigating: "En cours",
+          resolved: "RÃ©solu",
+          rejected: "RejetÃ©",
+        };
+        return names[status] || status;
+      }
+
+      function getProjectCategoryColor(category) {
+        const colors = {
+          tools: "bg-blue-100 text-blue-800",
+          research: "bg-purple-100 text-purple-800",
+          forensics: "bg-green-100 text-green-800",
+          osint: "bg-orange-100 text-orange-800",
+        };
+        return colors[category] || "bg-gray-100 text-gray-800";
+      }
+
+      // Initialize archive on load
+      setTimeout(() => {
+        loadArchive();
+      }, 100);
+    </script>
+  </body>
+</html>
+<!-- <script id="html_badge_script1">
+  window.__genspark_remove_badge_link =
+    "https://www.genspark.ai/api/html_badge/" +
+    "remove_badge?token=To%2FBnjzloZ3UfQdcSaYfDivdSbm3691RBPqBuJSvDC6rG2InK6ibts3aSodcqbS7cBHaIthnhEWYvPikGLBkLBNJ1%2FQ6hxHI4FHa683YI3UNCVyB5yKBP12fOkEsVDJ1jGuYq2SsaFR8kfqL%2FyTNd50MXe4f%2FsuQOTU9dEbTTw5O%2B7h%2B%2BLlt1HABwUBlBFKVS%2Fk6rs5BzE3mw2C1iAUiOvvGPFth0IA1UxDbnjH74%2FooivIngsTXrtt7Bax%2BdMAtyngEoMH%2FT2AnOXbw3FvsopRu3QvgpKYxA6thyHaeAgEPPZWUEc6y2VXWJDX8pJtox%2FUGnN%2FvDr%2FN%2Blx9qsPLtllHDy9OTecH1vlcIGFIwpp4AH2wz03dABqF0DywEALPUMdfXLHwMP0FgGT5EmUPJi3LP6eMfdo1c6HpY%2Fcq60NfeGsVnQdqYdVZN9vS7P5Rg5XtWbDvOetS3kM%2FnZMBrSRQBsxokJbCXfi8%2F1YozAddR0fHMM2WzpFGKeV7d1GV0PY7UtLjeDznRxPaazORN3ZXxHVPnRsc8iQRacYirV4%3D";
+  window.__genspark_locale = "fr-FR";
+  window.__genspark_token =
+    "To/BnjzloZ3UfQdcSaYfDivdSbm3691RBPqBuJSvDC6rG2InK6ibts3aSodcqbS7cBHaIthnhEWYvPikGLBkLBNJ1/Q6hxHI4FHa683YI3UNCVyB5yKBP12fOkEsVDJ1jGuYq2SsaFR8kfqL/yTNd50MXe4f/suQOTU9dEbTTw5O+7h++Llt1HABwUBlBFKVS/k6rs5BzE3mw2C1iAUiOvvGPFth0IA1UxDbnjH74/ooivIngsTXrtt7Bax+dMAtyngEoMH/T2AnOXbw3FvsopRu3QvgpKYxA6thyHaeAgEPPZWUEc6y2VXWJDX8pJtox/UGnN/vDr/N+lx9qsPLtllHDy9OTecH1vlcIGFIwpp4AH2wz03dABqF0DywEALPUMdfXLHwMP0FgGT5EmUPJi3LP6eMfdo1c6HpY/cq60NfeGsVnQdqYdVZN9vS7P5Rg5XtWbDvOetS3kM/nZMBrSRQBsxokJbCXfi8/1YozAddR0fHMM2WzpFGKeV7d1GV0PY7UtLjeDznRxPaazORN3ZXxHVPnRsc8iQRacYirV4=";
+</script>
+
+<script
+  id="html_badge_script2"
+  src="https://www.genspark.ai/html_badge.js"
+></script>
+
+<script
+  id="html_notice_dialog_script"
+  src="https://www.genspark.ai/notice_dialog.js"
+></script> -->

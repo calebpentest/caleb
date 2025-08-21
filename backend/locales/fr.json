@@ -1,0 +1,33 @@
+{
+  "auth": {
+    "registration_successful": "Inscription réussie",
+    "registration_failed": "Échec de l'inscription",
+    "login_successful": "Connexion réussie",
+    "login_failed": "Échec de la connexion",
+    "logout_successful": "Déconnexion réussie",
+    "profile_updated": "Profil mis à jour avec succès",
+    "profile_update_failed": "Échec de la mise à jour du profil",
+    "password_reset_email_sent": "Email de réinitialisation envoyé",
+    "password_reset_failed": "Échec de la réinitialisation du mot de passe",
+    "password_change_failed": "Échec du changement de mot de passe",
+    "email_verification_failed": "Échec de la vérification d'email",
+    "token_required": "Token d'authentification requis",
+    "user_not_found": "Utilisateur non trouvé",
+    "account_inactive": "Compte inactif",
+    "invalid_token": "Token d'authentification invalide",
+    "token_expired": "Token d'authentification expiré",
+    "unauthorized": "Accès non autorisé",
+    "insufficient_permissions": "Permissions insuffisantes"
+  },
+  "validation": {
+    "invalid_data": "Données invalides fournies",
+    "duplicate_field": "Ce {{field}} existe déjà",
+    "invalid_id": "Format d'ID invalide"
+  },
+  "upload": {
+    "file_too_large": "La taille du fichier dépasse la limite maximale"
+  },
+  "error": {
+    "internal_server_error": "Erreur interne du serveur"
+  }
+}

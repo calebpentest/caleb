@@ -1,0 +1,33 @@
+{
+  "auth": {
+    "registration_successful": "Registration successful",
+    "registration_failed": "Registration failed",
+    "login_successful": "Login successful", 
+    "login_failed": "Login failed",
+    "logout_successful": "Logout successful",
+    "profile_updated": "Profile updated successfully",
+    "profile_update_failed": "Profile update failed",
+    "password_reset_email_sent": "Password reset email sent",
+    "password_reset_failed": "Password reset failed",
+    "password_change_failed": "Password change failed",
+    "email_verification_failed": "Email verification failed",
+    "token_required": "Authentication token is required",
+    "user_not_found": "User not found",
+    "account_inactive": "Account is inactive",
+    "invalid_token": "Invalid authentication token",
+    "token_expired": "Authentication token has expired",
+    "unauthorized": "Unauthorized access",
+    "insufficient_permissions": "Insufficient permissions"
+  },
+  "validation": {
+    "invalid_data": "Invalid data provided",
+    "duplicate_field": "This {{field}} already exists",
+    "invalid_id": "Invalid ID format"
+  },
+  "upload": {
+    "file_too_large": "File size exceeds the maximum limit"
+  },
+  "error": {
+    "internal_server_error": "Internal server error"
+  }
+}
